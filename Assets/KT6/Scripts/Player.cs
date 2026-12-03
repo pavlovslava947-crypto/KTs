@@ -46,6 +46,7 @@ public class Player : MonoBehaviour
         _buttonHeal.OnHealChanged -= Damage;
         _buttonDmg.OnDamageChanges -= Threatment;
         _gameManager.OnTakeInfo -= TakeInfo;
+
     }
 
     float TakeInfo()
