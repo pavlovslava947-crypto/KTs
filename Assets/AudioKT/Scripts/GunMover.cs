@@ -25,7 +25,7 @@ public class GunMover : MonoBehaviour
 
     void FixedUpdate()
     {
-        _rb.linearVelocity = new Vector2(_moveValue * _speed, _rb.linearVelocity.y);
+        _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _moveValue * _speed);
     }
 
     private void GetMovementValue(InputAction.CallbackContext context)

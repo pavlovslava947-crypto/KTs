@@ -28,7 +28,7 @@ public class PlayerShoting : MonoBehaviour
 
         if (secces)
         {
-            rb.AddForce(Vector2.up * _force, ForceMode2D.Impulse);
+            rb.AddForce(-Vector2.left * _force, ForceMode2D.Impulse);
             AudioController.Instance.PlaySound("GunShot1");
         }
     }
