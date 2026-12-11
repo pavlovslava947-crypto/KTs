@@ -1,5 +1,6 @@
-using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 [System.Serializable]
 public struct SoundData
@@ -20,9 +21,12 @@ public class AudioController : MonoBehaviour
     public static AudioController Instance { get; private set; }
 
     [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioDistortionFilter _distortionFilter;
+    [SerializeField] private float _distortionTimeValue = 0.4f;
     [SerializeField] private SoundData[] _soundData;
 
     private Dictionary<string, SoundData> _sounds;
+    private Coroutine _coroutine;
 
 
     private void Awake()
@@ -58,5 +62,27 @@ public class AudioController : MonoBehaviour
         {
             _audioSource.PlayOneShot(data.Audio, data.Volume);
         }
+    }
+
+    public void SetDistortion(bool enable, float gain)
+    {
+        _distortionFilter.enabled = enable;
+        _distortionFilter.distortionLevel = gain;
+    }
+
+    public void PlayDistortion(float gain)
+    {
+        if (_coroutine == null) _coroutine = StartCoroutine(DistortionTime(gain));
+    }
+
+    public IEnumerator DistortionTime(float gain)
+    {
+        SetDistortion(true, gain);
+
+        yield return new WaitForSeconds(_distortionTimeValue);
+
+        SetDistortion(false, 0);
+
+        _coroutine = null;
     }
 }

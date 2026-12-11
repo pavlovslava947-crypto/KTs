@@ -182,3 +182,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioBullet
   _damage: 1
   _deathSpeed: 0.5
+  _distortionTimeValue: 0.2

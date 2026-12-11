@@ -13,13 +13,21 @@ public class VolumeController : MonoBehaviour
     {
         if(_volumeSlider != null)
         {
-            _volumeSlider.value = 1f;
+            _volumeSlider.value = PlayerPrefs.GetFloat("SavedVolume", 1f);
         }
     }
     public void OnValueChanged(float value)
     {
         float clampedValue = Mathf.Clamp(value, 0.0001f, 1f);
        if(_master != null) _master.SetFloat("MasterVolume", Mathf.Log10(clampedValue) * 20f);
+
+        SaveVolume(clampedValue);
+    }
+
+    private void SaveVolume(float value)
+    {
+        PlayerPrefs.SetFloat("SavedVolume", value);
+        PlayerPrefs.Save();
     }
 
     public void OnVFXToggleChanged(bool toggle)
