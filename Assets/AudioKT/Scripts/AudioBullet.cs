@@ -12,8 +12,8 @@ public class AudioBullet : MonoBehaviour
 
             bool succses = collision.collider.TryGetComponent<HealthSystem>(out var damageble);
             if (succses) damageble.TakeDamage(_damage);
-
-            Destroy(gameObject, _deathSpeed);
         }
+
+        Destroy(gameObject, _deathSpeed);
     }
 }

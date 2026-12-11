@@ -1,20 +1,25 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class VolumeController : MonoBehaviour
 {
     [SerializeField] private Slider _volumeSlider;
     [SerializeField] private AudioMixer _master;
-  
+    [SerializeField] private GameObject _audioPanel;
+
     private void Start()
     {
-        _volumeSlider.value = 1f;
+        if(_volumeSlider != null)
+        {
+            _volumeSlider.value = 1f;
+        }
     }
     public void OnValueChanged(float value)
     {
         float clampedValue = Mathf.Clamp(value, 0.0001f, 1f);
-        _master.SetFloat("MasterVolume", Mathf.Log10(clampedValue) * 20f);
+       if(_master != null) _master.SetFloat("MasterVolume", Mathf.Log10(clampedValue) * 20f);
     }
 
     public void OnVFXToggleChanged(bool toggle)
@@ -37,5 +42,11 @@ public class VolumeController : MonoBehaviour
         float volume = !toggle ? currentVolume : currentVolume = -80f;
 
         _master.SetFloat("MusicEnable", volume);
+    }
+
+    public void OnAudioPanelToggle()
+    {
+        if(_audioPanel != null && !_audioPanel.activeInHierarchy) Time.timeScale = 1f;
+        else Time.timeScale = 0f;
     }
 }

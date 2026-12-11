@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Panel
   - Ground
+  - Damageble
+  - Enemy
   layers:
   - Default
   - TransparentFX
